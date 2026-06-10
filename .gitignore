@@ -1,0 +1,41 @@
+# Vault — contains encrypted credentials, never commit
+tax_vault.json
+
+# Downloaded client documents — never commit
+outputs/
+
+# Logs
+app.log
+*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Build artefacts
+build/
+dist/
+*.egg-info/
+.eggs/
+*.spec
+installer_output/
+*.build/
+*.onefile-build/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Dynamic assets
+checkmark.png

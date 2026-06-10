@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DDC TaxDownloader — Bulk 26AS, AIS &amp; TIS Downloader</title>
+<meta name="description" content="Download Form 26AS, AIS and TIS for all your clients in one click. Free desktop app for Windows and Mac.">
+<style>
+  :root {
+    --blue: #2563EB; --blue-dark: #1E40AF; --ink: #0F172A;
+    --muted: #64748B; --bg: #F8FAFC; --card: #FFFFFF; --line: #E2E8F0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header { background: linear-gradient(135deg, #1E3A8A, #2563EB); color: #fff; text-align: center; padding: 64px 24px 56px; }
+  header h1 { font-size: 2.4rem; margin-bottom: 12px; }
+  header p.tag { font-size: 1.15rem; opacity: .92; max-width: 640px; margin: 0 auto 32px; }
+  .btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 14px 28px; border-radius: 10px; font-size: 1.05rem; font-weight: 600; text-decoration: none; transition: transform .12s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-win { background: #fff; color: var(--blue-dark); }
+  .btn-mac { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+  .btn small { display: block; font-weight: 400; font-size: .8rem; opacity: .75; }
+  header .all-releases { display: block; margin-top: 18px; color: rgba(255,255,255,.75); font-size: .85rem; }
+  header .all-releases a { color: #fff; }
+  section { padding: 48px 0; }
+  section h2 { font-size: 1.5rem; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+  .steps { counter-reset: step; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px 20px 64px; margin-bottom: 14px; position: relative; }
+  .step::before { counter-increment: step; content: counter(step); position: absolute; left: 20px; top: 20px; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .9rem; }
+  .step h3 { font-size: 1rem; margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: .95rem; }
+  .shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); margin: 10px 0 4px; }
+  .note { background: #FEF9C3; border: 1px solid #FDE047; border-radius: 10px; padding: 14px 18px; font-size: .92rem; margin-top: 16px; }
+  .ok { background: #DCFCE7; border-color: #86EFAC; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 8px; color: var(--muted); font-size: .95rem; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .88rem; text-align: center; }
+  footer a { color: var(--blue); }
+  @media (max-width: 560px) { header h1 { font-size: 1.7rem; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DDC TaxDownloader</h1>
+  <p class="tag">Download <strong>Form 26AS, AIS &amp; TIS</strong> for all your clients from the Income-tax portal — in one click, on your own computer.</p>
+  <div class="btns">
+    <a class="btn btn-win" href="https://github.com/dhruvdua88/DDC-TaxDownloader/releases/latest/download/DDC-TaxDownloader-Windows.exe">
+      ⬇ Download for Windows<small>Windows 10 / 11 — .exe, just double-click</small>
+    </a>
+    <a class="btn btn-mac" href="https://github.com/dhruvdua88/DDC-TaxDownloader/releases/latest/download/DDC-TaxDownloader-macOS.dmg">
+      ⬇ Download for Mac<small>Apple Silicon — .dmg, drag to Applications</small>
+    </a>
+  </div>
+  <span class="all-releases">All versions on the <a href="https://github.com/dhruvdua88/DDC-TaxDownloader/releases">Releases page</a></span>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>What it does</h2>
+  <div class="cards">
+    <div class="card"><h3>🔐 Encrypted client vault</h3><p>Client PANs and portal passwords are stored AES-encrypted on your computer. Nothing is uploaded anywhere — the app talks only to the official incometax.gov.in portal.</p></div>
+    <div class="card"><h3>📑 Bulk 26AS / AIS / TIS</h3><p>Select many clients, pick the year, click Download. The app logs in client-by-client and saves everything in tidy per-client folders.</p></div>
+    <div class="card"><h3>🔓 Passwords removed</h3><p>Downloaded PDFs are unlocked automatically — they open directly without typing the PAN-birthdate password every time.</p></div>
+    <div class="card"><h3>📊 Excel bulk import</h3><p>Add your whole client list at once using the built-in Excel template.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Install — Windows</h2>
+  <div class="steps">
+    <div class="step"><h3>Download</h3><p>Click <strong>Download for Windows</strong> above. You get <code>DDC-TaxDownloader-Windows.exe</code>.</p></div>
+    <div class="step"><h3>Run it</h3><p>Double-click the file. If you see a blue <em>“Windows protected your PC”</em> screen, click <strong>More info → Run anyway</strong>. (It appears because this is an internal tool, not a Store app.)</p></div>
+    <div class="step"><h3>That's it</h3><p>The app opens — nothing else to install. The very first document download takes a minute longer while the app sets up its internal browser once.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Install — Mac</h2>
+  <div class="steps">
+    <div class="step"><h3>Download</h3><p>Click <strong>Download for Mac</strong> above. You get <code>DDC-TaxDownloader-macOS.dmg</code>.</p></div>
+    <div class="step"><h3>Drag to Applications</h3><p>Open the .dmg and drag the app icon onto the <strong>Applications</strong> folder.</p></div>
+    <div class="step"><h3>First open</h3><p>In Applications, <strong>right-click the app → Open → Open</strong>. If the Mac still refuses: <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>. Needed only the first time.</p></div>
+  </div>
+  <div class="note">🌐 Both Windows and Mac also need <strong>Google Chrome</strong> installed for AIS/TIS downloads — <a href="https://www.google.com/chrome/">get Chrome here</a>. 26AS works without it.</div>
+</section>
+
+<section>
+  <h2>How to use</h2>
+  <div class="steps">
+    <div class="step">
+      <h3>Add clients</h3>
+      <p>Go to <strong>Assessee Master</strong> → <strong>Add Assessee</strong> (name, PAN, portal password), or use <strong>Bulk Import</strong> with the Excel template to add everyone at once.</p>
+      <img class="shot" src="assets/ADC_ImportDialog.png" alt="Bulk import dialog">
+    </div>
+    <div class="step">
+      <h3>Download 26AS</h3>
+      <p>Open the <strong>26AS</strong> tab → tick clients → choose the year and output folder → <strong>Download</strong>. Watch progress in the log.</p>
+      <img class="shot" src="assets/ADC_26ASBatch.png" alt="26AS batch download">
+    </div>
+    <div class="step">
+      <h3>Request, then download AIS / TIS</h3>
+      <p>AIS is two steps: first <strong>Request AIS</strong> (the portal prepares files for a few minutes), then <strong>Download</strong> — the app fetches AIS and TIS PDFs, passwords already removed.</p>
+      <img class="shot" src="assets/ADC_AISDownload.png" alt="AIS/TIS download">
+    </div>
+  </div>
+  <div class="note ok">📂 Files are saved in your chosen folder, one sub-folder per client, PDFs unlocked and ready to open.</div>
+</section>
+
+<section>
+  <h2>Common questions</h2>
+  <details><summary>Is it safe to store client passwords in it?</summary><p>Passwords are AES-encrypted in a local file on your computer and used only to log in to the official income-tax portal — the same as typing them yourself. The complete source code is public on GitHub for anyone to inspect.</p></details>
+  <details><summary>The AIS/TIS download button does nothing</summary><p>Install Google Chrome and restart the app. The income-tax AIS portal only responds to real Chrome.</p></details>
+  <details><summary>A client keeps failing to log in</summary><p>Verify that client's portal password in Assessee Master. The portal may also be forcing a password reset for that client — log in manually once to check.</p></details>
+  <details><summary>Does it work on older Intel Macs?</summary><p>The provided .dmg is built for Apple Silicon (M1 and newer). On an Intel Mac, run from source — see the README on GitHub.</p></details>
+</section>
+
+<footer>
+  <p>MIT licensed. Based on <a href="https://github.com/dkbholusaria/AayDocCapio">AayDocCapio</a> by Deepak Bhholusaria — thank you! 🙏<br>
+  macOS port &amp; distribution by <a href="https://github.com/dhruvdua88/DDC-TaxDownloader">Dhruv Dua &amp; Co.</a></p>
+</footer>
+
+</div>
+</body>
+</html>
