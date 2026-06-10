@@ -39,13 +39,17 @@ jobs:
           --collect-all playwright
           app.py
 
-      - name: Rename artifact
-        run: Move-Item dist/DDC-TaxDownloader.exe dist/DDC-TaxDownloader-Windows.exe
+      - name: Rename and zip artifact
+        run: |
+          Move-Item dist/DDC-TaxDownloader.exe dist/DDC-TaxDownloader-Windows.exe
+          Compress-Archive -Path dist/DDC-TaxDownloader-Windows.exe -DestinationPath dist/DDC-TaxDownloader-Windows.zip
 
       - uses: actions/upload-artifact@v4
         with:
           name: windows-build
-          path: dist/DDC-TaxDownloader-Windows.exe
+          path: |
+            dist/DDC-TaxDownloader-Windows.exe
+            dist/DDC-TaxDownloader-Windows.zip
 
   build-macos:
     runs-on: macos-latest   # Apple Silicon (arm64)
@@ -81,10 +85,16 @@ jobs:
           hdiutil create -volname "DDC TaxDownloader" -srcfolder dmg-root \
             -ov -format UDZO dist/DDC-TaxDownloader-macOS.dmg
 
+      - name: Zip .app (alternative to the .dmg)
+        run: |
+          cd dist && ditto -c -k --keepParent DDC-TaxDownloader.app DDC-TaxDownloader-macOS.zip
+
       - uses: actions/upload-artifact@v4
         with:
           name: macos-build
-          path: dist/DDC-TaxDownloader-macOS.dmg
+          path: |
+            dist/DDC-TaxDownloader-macOS.dmg
+            dist/DDC-TaxDownloader-macOS.zip
 
   release:
     needs: [build-windows, build-macos]
@@ -100,5 +110,7 @@ jobs:
         with:
           files: |
             dist/DDC-TaxDownloader-Windows.exe
+            dist/DDC-TaxDownloader-Windows.zip
             dist/DDC-TaxDownloader-macOS.dmg
+            dist/DDC-TaxDownloader-macOS.zip
           generate_release_notes: true
